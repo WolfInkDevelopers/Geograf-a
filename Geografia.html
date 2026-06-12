@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geografía - Presentación Premium</title>
+    <!-- Fuentes modernas: Outfit para un look tecnológico y fino -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #FFE81C; /* Amarillo brillante de la imagen de referencia */
+            --text-main: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.7);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-blur: blur(16px);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #121517;
+            /* Fondo de paisaje oscuro y atmosférico */
+            background-image: url('https://images.unsplash.com/photo-1534088568595-a066f410cbda?q=80&w=2500&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        /* Overlay oscuro para que el texto sea legible */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(18,21,23,0.4) 0%, rgba(18,21,23,0.9) 100%);
+            z-index: 0;
+        }
+
+        /* Contenedor 16:9 */
+        .presentation-frame {
+            position: relative;
+            z-index: 1;
+            width: 90vw;
+            max-width: 1400px;
+            aspect-ratio: 16 / 9;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Navbar estilo Glassmorphism */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: var(--glass-bg);
+            border-bottom: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-center {
+            display: flex;
+            gap: 30px;
+            font-weight: 300;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-btn {
+            background: var(--accent);
+            color: #000;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: default;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Contenedor de Diapositivas */
+        .slides-container {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            padding: 40px 60px;
+            opacity: 0;
+            transform: scale(0.98) translateY(20px);
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: all;
+        }
+
+        /* Tipografía Premium */
+        h1 {
+            font-size: 4.5vw;
+            font-weight: 200;
+            margin: 0;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+        
+        h1 span {
+            font-weight: 400;
+        }
+
+        .accent-text {
+            color: var(--accent);
+            display: inline-block;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 200;
+            margin-top: 0;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent);
+            padding-left: 20px;
+        }
+
+        /* Layout Especial Portada */
+        .cover-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            height: 100%;
+        }
+
+        .cover-image-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .cover-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.1) brightness(0.85);
+            transition: transform 0.5s ease;
+        }
+
+        .cover-image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Efecto de luz sobre la imagen de portada */
+        .cover-image-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top right, rgba(255, 232, 28, 0.15), transparent);
+            pointer-events: none;
+        }
+
+        /* Tarjetas de contenido */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: var(--glass-blur);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 232, 28, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Layouts de Grilla */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            height: 100%;
+            align-items: center;
+        }
+
+        .grid-2-cover {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Textos dentro de tarjetas */
+        .card-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-size: 1.4rem;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        /* Estilos específicos Consignas */
+        .question-number {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+
+        /* Mapa Satelital */
+        .map-wrapper {
+            width: 100%;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            filter: brightness(0.8) contrast(1.2);
+        }
+
+        /* Controles Inferiores */
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .ctrl-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: var(--glass-blur);
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .ctrl-btn:hover:not(:disabled) {
+            background: var(--accent);
+            color: black;
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .ctrl-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin: 0 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="presentation-frame">
+        
+        <!-- Barra de navegación superior -->
+        <div class="top-nav">
+            <div class="logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Geo<span>grafía</span>
+            </div>
+            <div class="nav-center">
+                <span>Liceo N°1</span>
+                <span>Paso de los Toros</span>
+                <span>8°vo</span>
+            </div>
+            <div class="nav-btn">
+                Sebastián Zabala
+            </div>
+        </div>
+
+        <div class="slides-container">
+            
+            <!-- Slide 1: Portada (Rediseñada con Imagen Real) -->
+            <div class="slide active" id="slide-1">
+                <div class="cover-layout">
+                    <!-- Columna Izquierda: Textos y Datos -->
+                    <div>
+                        <h1>Geo <span class="accent-text">grafía</span></h1>
+                        <h1 style="font-weight: 400; margin-bottom: 30px; font-size: 2.5vw;">Trabajo Práctico</h1>
+                        
+                        <div class="grid-2-cover">
+                            <div class="glass-card">
+                                <div class="card-title">Estudiante</div>
+                                <div class="card-value">Sebastián Zabala</div>
+                                <div class="card-title" style="margin-top: 15px;">Grupo</div>
+                                <div class="card-value" style="font-size: 1.2rem; color: var(--accent);">8°vo</div>
+                            </div>
+                            <div class="glass-card">
+                                <div class="card-title">Institución</div>
+                                <div class="card-value">Liceo N°1</div>
+                                <div class="card-value" style="font-size: 1rem; color: var(--text-muted);">Paso de los Toros</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Columna Derecha: Ilustración/Fotografía Real -->
+                    <div class="cover-image-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Transiting_Exoplanet_Survey_Satellite_artist_concept_%28transparent_background%29.png" alt="Vista satelital de relieves y campos agrícolas">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Ubicación -->
+            <div class="slide" id="slide-2">
+                <div class="grid-2">
+                    <div>
+                        <h2>Ubicación e Identificación</h2>
+                        <div class="glass-card" style="margin-bottom: 20px;">
+                            <div class="card-title">Información Geográfica</div>
+                            <div class="card-value" style="font-size: 1.1rem;">
+                                Se encuentra en el departamento de <strong>Durazno</strong>. Es una zona rural y hay <strong>40.2 km</strong> de distancia en ruta desde Paso de los Toros hasta ahí.
+                            </div>
+                        </div>
+                        <div class="glass-card">
+                            <div class="card-title">Coordenadas Exactas</div>
+                            <div class="card-value" style="color: var(--accent); font-family: monospace;">
+                                32°57'39.28"S<br>
+                                56°16'10.03"W
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-wrapper">
+                        <iframe frameborder="0" scrolling="no" marginheight="0" marginwidth="0" 
+                        src="https://maps.google.com/maps?q=-32.960911,-56.269453&t=k&z=15&output=embed">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Consigna 6 -->
+            <div class="slide" id="slide-3">
+                <h2>Consigna <span class="accent-text">06</span></h2>
+                <div class="answers-grid">
+                    <div class="glass-card">
+                        <p><span class="question-number">6.a)</span> Se observa vegetación, caminos hechos por humanos, construcciones edificadas, probablemente viviendas, hay un establo, hay una zona con árboles. También hay un relieve natural.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p><span class="question-number">6.b)</span> Hay actividad forestal debido a la gran cantidad de árboles en una sola zona. Y también actividad ganadera por los corrales cercanos al lado de las viviendas.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p><span class="question-number">6.c)</span> Tiene un uso mixto: ganadería y forestación. El impacto en el terreno se nota cada vez que se hace la tala de los árboles.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p><span class="question-number">6.d)</span> El relieve llano y las grandes praderas facilitan la ganadería de muchos animales. Pero la el monte forestal cambia la dinámica del suelo allí, favoreciendo la producción de madera con la cría de animales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Consigna 7 -->
+            <div class="slide" id="slide-4">
+                <h2>Consigna <span class="accent-text">07</span></h2>
+                <div class="answers-grid">
+                    <div class="glass-card">
+                        <p><span class="question-number">7.a)</span> No aparecen los nombres de los propietarios, la cantidad de gente que vive ahí ni la cantidad o tipos de animales que hay.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p><span class="question-number">7.b)</span> No permite ver cambios en tiempo real, saber detalles de las construcciones, ni saber qué hay debajo de un árbol por ejemplo.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p><span class="question-number">7.c)</span> Los trabajadores, propietarios, o los niños que podrían vivir ahí.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p><span class="question-number">7.d)</span> Erosión del suelo, competencia por recursos (hídricos) entre montes forestales y animales, e incluso problemas de salud en los animales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Consigna 8 -->
+            <div class="slide" id="slide-5">
+                <h2>Consigna <span class="accent-text">08</span></h2>
+                <div class="grid-2">
+                    <div class="glass-card">
+                        <p><span class="question-number">8.a)</span> Le permite tener una visión amplia y exacta sobre su territorio. Con esto puede planificar dónde rotar el ganado, medir superficies y demás.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p><span class="question-number">8.b)</span> Debe estar cerca de un camino principal que no se inunde en caso de lluvias. Debe ubicarse en un punto intermedio donde la distancia de recorrido promedio para los niños sea lo más corta posible. Debería haber disponibilidad de agua potable, conexión eléctrica e internet. También, lejos de zonas de riesgo de inundación.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controles de navegación flotantes -->
+        <div class="controls">
+            <button class="ctrl-btn" id="prevBtn" onclick="prevSlide()" disabled>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="slide-counter"><span id="current">1</span> / <span id="total">5</span></div>
+            <button class="ctrl-btn" id="nextBtn" onclick="nextSlide()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total').innerText = '0' + totalSlides;
+
+        function updateControls() {
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+            document.getElementById('current').innerText = '0' + (currentSlide + 1);
+        }
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            updateControls();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+        
+        document.addEventListener('keydown', function(event) {
+            if(event.key === "ArrowRight") {
+                nextSlide();
+            }
+            else if(event.key === "ArrowLeft") {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
